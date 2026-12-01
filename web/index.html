@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Protótipo demonstrativo para encontrar e consultar vagas em estacionamentos privados.">
+  <title>Vaga Perto — Estacionamentos próximos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-parking" viewBox="0 0 24 24"><path d="M5 21V3h8a6 6 0 0 1 0 12H9"/><path d="M9 7h4a2 2 0 0 1 0 4H9"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24"><path d="m5 11 1.5-5h11l1.5 5"/><path d="M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r=".7"/><circle cx="17" cy="14.5" r=".7"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h4.5"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4 2 2 0 0 0 0 4v3h18v-3a2 2 0 0 1 0-4 2 2 0 0 1 0-4V5H3z"/><path d="M13 5v2m0 3v2m0 3v2m0 2v2"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 6.5h15a2 2 0 0 1 2 2V19H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/><circle cx="16" cy="13" r=".5"/></symbol>
+    <symbol id="icon-cash" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 4m0 3h.01"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-7.5A7.5 7.5 0 0 1 10.5 6H12a8 8 0 0 1 8 5.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.5-1.1a7 7 0 0 1 0-2l-1.5-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.5 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(.98)"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#app-main">Pular para o conteúdo</a>
+  <div class="page-shell app-shell" id="app">
+    <header class="topbar app-topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Vaga Perto, início">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-parking"/></svg></span>
+        <span>vaga<span class="brand-light">perto</span><span class="brand-period">.</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-link" data-nav="discover">Encontrar vagas</button>
+        <button type="button" class="nav-link" data-nav="session">Minha sessão</button>
+        <button type="button" class="nav-link" data-nav="history">Histórico</button>
+        <button type="button" class="nav-link" data-nav="support">Suporte</button>
+        <button type="button" class="nav-link" data-nav="more">Mais opções</button>
+      </nav>
+      <div class="topbar-actions">
+        <label class="simple-mode-control" for="simple-mode">
+          <input id="simple-mode" type="checkbox">
+          <span class="simple-mode-switch" aria-hidden="true"></span>
+          <span>Modo simples</span>
+        </label>
+        <span class="topbar-context"><span class="context-dot" aria-hidden="true"></span>Protótipo demonstrativo</span>
+      </div>
+    </header>
+
+    <div class="global-alert" id="global-alert" role="status" aria-live="polite" hidden></div>
+    <main id="app-main" class="app-main" tabindex="-1"></main>
+
+    <footer class="page-footer app-footer">
+      <span class="footer-brand"><svg class="icon" aria-hidden="true"><use href="#icon-parking"/></svg> vaga perto</span>
+      <span>Dados, pagamentos, disponibilidade e alertas apenas para demonstração.</span>
+      <button type="button" class="footer-support" data-nav="support">Precisa de ajuda? Suporte fictício</button>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Navegação para celular">
+      <button type="button" data-nav="discover"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span>Explorar</span></button>
+      <button type="button" data-nav="session"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg><span>Minha vaga</span></button>
+      <button type="button" data-nav="history"><svg class="icon" aria-hidden="true"><use href="#icon-history"/></svg><span>Histórico</span></button>
+      <button type="button" data-nav="more"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Mais opções</span></button>
+    </nav>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
